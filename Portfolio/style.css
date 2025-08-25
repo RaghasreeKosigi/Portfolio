@@ -1,0 +1,149 @@
+/* Background (Pastel Gradient) */
+.background {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  z-index: -1;
+}
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* General Text */
+body {
+  font-family: Arial, sans-serif;
+  color: #222;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 50px 20px;
+  color: #111;
+}
+header h1 {
+  font-size: 2.8em;
+  text-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+header p {
+  font-size: 1.2em;
+  color: #333;
+}
+
+/* Glass Sections */
+.glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 30px;
+  margin: 30px auto;
+  max-width: 900px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  color: #222;
+}
+
+/* Profile Pic */
+.profile-pic {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  margin: 0 auto 20px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  animation: floatImg 5s ease-in-out infinite;
+}
+@keyframes floatImg {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Section Headings with Animated Underline */
+h2 {
+  position: relative;
+  display: inline-block;
+  font-size: 2em;
+  margin-bottom: 20px;
+  color: #111;
+}
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+  background-size: 300% 100%;
+  border-radius: 2px;
+  animation: underlineFlow 6s linear infinite;
+}
+@keyframes underlineFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Resume Button with Glow */
+.resume-btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background: linear-gradient(45deg, #a18cd1, #fbc2eb);
+  color: #111;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.resume-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 15px rgba(161,140,209,0.5),
+              0 0 30px rgba(251,194,235,0.6);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #444;
+}
+
+/* Fade-in Animation (CSS-only) */
+.fade-in {
+  animation: fadeInUp 1.5s ease both;
+}
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-pic {
+    width: 160px;
+    height: 160px;
+  }
+  h1 {
+    font-size: 2em;
+  }
+  h2 {
+    font-size: 1.5em;
+  }
+}
